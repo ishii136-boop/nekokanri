@@ -33,3 +33,11 @@ export const CARE_ICONS: Record<CareType, string> = {
   weight: '⚖️',
   memo: '📝',
 };
+
+export const QUICK_CARE_TYPES = ['food', 'water', 'litter'] as const satisfies readonly CareType[];
+
+export const CARE_ACCENTS: Record<'food' | 'water' | 'litter', string> = {
+  food: 'from-orange-200/80 via-amber-100/60 to-orange-50/40',
+  water: 'from-sky-200/80 via-blue-100/60 to-sky-50/40',
+  litter: 'from-stone-200/80 via-amber-50/60 to-stone-50/40',
+};

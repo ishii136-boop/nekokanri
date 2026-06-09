@@ -1,4 +1,4 @@
-import type { AppData, CareLog, CareType } from './types';
+import type { AppData, CareLog, CareType } from '@/lib/types';
 
 const STORAGE_KEY = 'nekokanri-data';
 
@@ -8,6 +8,8 @@ const DEFAULT_DATA: AppData = {
 };
 
 export function loadData(): AppData {
+  if (typeof window === 'undefined') return { ...DEFAULT_DATA };
+
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_DATA };

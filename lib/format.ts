@@ -1,4 +1,4 @@
-import type { CareLog, CareType } from './types';
+import type { CareLog, CareType } from '@/lib/types';
 
 export function formatTime(ts: number): string {
   return new Date(ts).toLocaleTimeString('ja-JP', {
@@ -60,4 +60,11 @@ export function getWeightTrend(logs: CareLog[]): 'up' | 'down' | 'same' | null {
   const diff = (weights[0].value ?? 0) - (weights[1].value ?? 0);
   if (Math.abs(diff) < 0.05) return 'same';
   return diff > 0 ? 'up' : 'down';
+}
+
+export function getGreeting(): string {
+  const h = new Date().getHours();
+  if (h < 11) return 'おはよう';
+  if (h < 17) return 'こんにちは';
+  return 'こんばんは';
 }
