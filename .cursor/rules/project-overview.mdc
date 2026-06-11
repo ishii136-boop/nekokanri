@@ -1,0 +1,38 @@
+---
+description: ねこかんり（nekokanri）プロジェクトの概要と基本方針
+alwaysApply: true
+---
+
+# プロジェクト概要
+
+猫一匹のお世話を記録する Web アプリ。**Next.js + TypeScript + Tailwind CSS + shadcn/ui** で構築する。
+
+## 技術スタック
+
+- **Next.js**（App Router）
+- **TypeScript**（strict）
+- **Tailwind CSS**（ユーティリティクラス）
+- **shadcn/ui**（新しい UI 部品は必ず CLI で追加 — 自作しない）
+
+## 制約
+
+- **バックエンドなし** — データは `localStorage` のみ（クライアント側の `lib/storage.ts` 経由）
+- **モバイルファースト** — 最大幅 480px 前後、PWA 的なホーム画面追加を想定
+- **UI 言語は日本語** — ラベル・トースト・aria-label も日本語で統一
+
+## ディレクトリ構成（目安）
+
+```
+app/              # ルート・レイアウト・ページ（App Router）
+components/       # アプリ固有コンポーネント
+components/ui/    # shadcn/ui コンポーネント（手動編集は最小限）
+lib/              # storage, utils, types など
+hooks/            # カスタムフック
+```
+
+## 変更時の原則
+
+- スコープを最小限に — 依頼と無関係なリファクタはしない
+- **UI プリミティブは shadcn/ui から追加** — `npx shadcn@latest add <component>`（詳細は `shadcn-components` ルール）
+- `lib/storage.ts` を経由してデータを変更する（直接 localStorage を触らない）
+- 新しい `CareType` を追加する場合は型・ラベル・アイコン定義も更新する

@@ -1,0 +1,40 @@
+---
+description: 新しい UI 部品は shadcn/ui から追加する（必須）
+alwaysApply: true
+---
+
+# UI 部品は shadcn/ui から追加する
+
+Button・Dialog・Input・Card など **UI プリミティブは自作しない**。必ず shadcn/ui から追加して使う。
+
+## 手順
+
+1. [shadcn/ui ドキュメント](https://ui.shadcn.com/docs/components) で該当コンポーネントを確認
+2. 未導入なら CLI で追加:
+
+```bash
+npx shadcn@latest add button
+npx shadcn@latest add dialog card input
+```
+
+3. `@/components/ui/*` から import して利用
+4. アプリ固有の組み合わせは `components/`（`ui/` の外）に作る
+
+## やってはいけないこと
+
+```tsx
+// ❌ BAD — 素の HTML で UI 部品を自作
+<button className="rounded-lg bg-primary px-4 py-2">保存</button>
+<div className="fixed inset-0 bg-black/50">...</div>
+
+// ✅ GOOD — shadcn コンポーネントを使う
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+
+<Button>保存</Button>
+```
+
+## 例外
+
+- shadcn/ui に存在しない、ドメイン固有の画面部品（例: `StatusCard`, `QuickActions`）は `components/` に作成可
+- ただし内部では shadcn の Button / Card 等を **組み合わせて** 実装する

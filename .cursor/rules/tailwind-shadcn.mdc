@@ -1,0 +1,44 @@
+---
+description: Tailwind CSS / shadcn/ui のスタイリング規約
+globs: "**/*.{tsx,css}"
+alwaysApply: false
+---
+
+# Tailwind CSS / shadcn/ui
+
+## 方針
+
+- **Tailwind ユーティリティ**でスタイリング（独自 CSS ファイルや BEM は使わない）
+- **shadcn/ui** を UI の土台とする — Button, Card, Dialog, Input 等を優先
+- クラス結合は `cn()`（`@/lib/utils`）を使う
+
+```tsx
+// ✅ GOOD
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+<Button className={cn('w-full', isActive && 'ring-2')} />
+
+// ❌ BAD — 素の button + 大量インライン style
+<button style={{ width: '100%' }} />
+```
+
+## shadcn/ui（必須）
+
+- **新規 UI 部品は必ず shadcn/ui から追加** — 自作の Button / Modal / Input 等は禁止
+- 追加コマンド: `npx shadcn@latest add <component>`
+- `components/ui/` は CLI 生成物 — 手動編集は必要最小限
+- テーマ・色は `app/globals.css` の CSS 変数（`--background`, `--primary` 等）で調整
+
+## デザイントーン
+
+- 暖色系（クリーム・テラコッタ・セージ）のやさしい猫アプリ UI
+- フォント: `Zen Maru Gothic`（`layout.tsx` で読み込み）
+- モバイル: `min-h-dvh`, `max-w-[480px] mx-auto`, `safe-area` を考慮
+- アニメーションは控えめ（`transition-colors`, `animate-in` 程度）
+
+## Tailwind の書き方
+
+- モバイルファースト — 基本スタイルを先に、必要なら `sm:` 以上で拡張
+- 色は `bg-background`, `text-foreground`, `border-border` など shadcn トークンを優先
+- スペーシングは `gap-4`, `p-4`, `space-y-4` など Tailwind スケールで統一
