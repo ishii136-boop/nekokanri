@@ -2,7 +2,7 @@
 
 import { Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { HolographicPanel } from '@/components/fx/holographic-panel';
 import { formatDateTime } from '@/lib/format';
 import { CARE_ICONS, CARE_LABELS, type CareLog } from '@/lib/types';
 
@@ -15,11 +15,12 @@ export function HistoryList({ logs, onDelete }: HistoryListProps) {
   const recent = logs.slice(0, 20);
 
   return (
-    <Card className="gap-0 border-border/50 bg-card/70 py-0 shadow-none backdrop-blur-sm" aria-label="履歴">
-      <CardHeader className="pb-2">
-        <CardTitle className="text-base font-bold">履歴</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <HolographicPanel glow="cyan" className="gap-0 py-0" aria-label="履歴">
+      <div className="px-4 pt-4 pb-2">
+        <p className="section-label mb-1">DATA LOG</p>
+        <h2 className="font-heading text-base font-bold tracking-wide text-foreground">履歴</h2>
+      </div>
+      <div className="px-4 pb-4">
         {recent.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">
             まだ記録がありません。
@@ -27,11 +28,11 @@ export function HistoryList({ logs, onDelete }: HistoryListProps) {
             上のボタンからお世話を記録してみましょう。
           </p>
         ) : (
-          <ul className="divide-y divide-border/50">
+          <ul className="divide-y divide-primary/10">
             {recent.map((log) => (
               <li key={log.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
                 <span
-                  className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted/60 text-base"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-base shadow-[0_0_10px_oklch(0.78_0.17_195/0.15)]"
                   aria-hidden="true"
                 >
                   {CARE_ICONS[log.type]}
@@ -40,7 +41,7 @@ export function HistoryList({ logs, onDelete }: HistoryListProps) {
                   <p className="truncate text-sm font-medium">
                     {CARE_LABELS[log.type]}
                     {log.type === 'weight' && log.value != null && (
-                      <span className="ml-1 tabular-nums text-muted-foreground">
+                      <span className="ml-1 font-mono tabular-nums text-primary/80">
                         {log.value.toFixed(2)} kg
                       </span>
                     )}
@@ -49,7 +50,7 @@ export function HistoryList({ logs, onDelete }: HistoryListProps) {
                     )}
                   </p>
                   <time
-                    className="text-xs text-muted-foreground"
+                    className="font-mono text-xs text-muted-foreground"
                     dateTime={new Date(log.timestamp).toISOString()}
                   >
                     {formatDateTime(log.timestamp)}
@@ -61,7 +62,7 @@ export function HistoryList({ logs, onDelete }: HistoryListProps) {
                   size="icon-sm"
                   onClick={() => onDelete(log.id)}
                   aria-label={`${CARE_LABELS[log.type]}の記録を削除`}
-                  className="shrink-0 text-muted-foreground hover:text-destructive"
+                  className="shrink-0 text-muted-foreground hover:text-destructive hover:shadow-[0_0_12px_oklch(0.65_0.22_25/0.3)]"
                 >
                   <Trash2 className="size-3.5" />
                 </Button>
@@ -69,7 +70,7 @@ export function HistoryList({ logs, onDelete }: HistoryListProps) {
             ))}
           </ul>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </HolographicPanel>
   );
 }

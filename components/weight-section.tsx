@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { HolographicPanel } from '@/components/fx/holographic-panel';
 import { getWeightTrend } from '@/lib/format';
 import type { CareLog } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -15,9 +15,9 @@ interface WeightSectionProps {
 }
 
 const TREND_CONFIG = {
-  up: { icon: TrendingUp, label: '増加', className: 'text-amber-600 bg-amber-50' },
-  down: { icon: TrendingDown, label: '減少', className: 'text-emerald-600 bg-emerald-50' },
-  same: { icon: Minus, label: '変化なし', className: 'text-muted-foreground bg-muted' },
+  up: { icon: TrendingUp, label: '増加', className: 'text-amber-300 bg-amber-500/20 border-amber-400/40' },
+  down: { icon: TrendingDown, label: '減少', className: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/40' },
+  same: { icon: Minus, label: '変化なし', className: 'text-muted-foreground bg-muted/40 border-border/40' },
 } as const;
 
 export function WeightSection({ logs, onAddWeight }: WeightSectionProps) {
@@ -38,24 +38,25 @@ export function WeightSection({ logs, onAddWeight }: WeightSectionProps) {
   const TrendIcon = trend ? TREND_CONFIG[trend].icon : null;
 
   return (
-    <Card className="gap-0 border-border/50 bg-card/70 py-0 shadow-none backdrop-blur-sm" aria-label="体重記録">
-      <CardHeader className="pb-2">
-        <CardTitle className="text-base font-bold">体重</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <HolographicPanel glow="amber" className="gap-0 py-0" aria-label="体重記録">
+      <div className="px-4 pt-4 pb-2">
+        <p className="section-label mb-1">BIOMETRICS</p>
+        <h2 className="font-heading text-base font-bold tracking-wide text-foreground">体重</h2>
+      </div>
+      <div className="space-y-4 px-4 pb-4">
         <div className="flex items-end gap-3">
           {latest ? (
             <>
               <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-bold tracking-tight tabular-nums">
+                <span className="font-mono text-4xl font-bold tracking-tight text-foreground neon-text tabular-nums">
                   {latest.value?.toFixed(2)}
                 </span>
-                <span className="text-sm font-medium text-muted-foreground">kg</span>
+                <span className="font-mono text-sm font-medium text-primary/70">kg</span>
               </div>
               {trend && TrendIcon && (
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium',
+                    'inline-flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium',
                     TREND_CONFIG[trend].className,
                   )}
                 >
@@ -79,21 +80,27 @@ export function WeightSection({ logs, onAddWeight }: WeightSectionProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             aria-label="体重（kg）"
-            className="rounded-xl border-border/60 bg-background/80"
+            className="rounded-xl border-primary/20 bg-background/50 font-mono focus-visible:ring-primary/40"
           />
-          <Button type="submit" disabled={!input} className="shrink-0 rounded-xl px-5">
+          <Button
+            type="submit"
+            disabled={!input}
+            className="shrink-0 rounded-xl px-5 shadow-[0_0_16px_oklch(0.82_0.16_85/0.25)]"
+          >
             記録
           </Button>
         </form>
 
         {weights.length > 1 && (
-          <ul className="space-y-1.5 border-t border-border/50 pt-3">
+          <ul className="space-y-1.5 border-t border-primary/15 pt-3">
             {weights.slice(1, 4).map((w) => (
               <li
                 key={w.id}
                 className="flex items-center justify-between text-xs text-muted-foreground"
               >
-                <span className="font-medium tabular-nums text-foreground">{w.value?.toFixed(2)} kg</span>
+                <span className="font-mono font-medium text-foreground tabular-nums">
+                  {w.value?.toFixed(2)} kg
+                </span>
                 <time dateTime={new Date(w.timestamp).toISOString()}>
                   {new Date(w.timestamp).toLocaleDateString('ja-JP', { month: 'short', day: 'numeric' })}
                 </time>
@@ -101,7 +108,7 @@ export function WeightSection({ logs, onAddWeight }: WeightSectionProps) {
             ))}
           </ul>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </HolographicPanel>
   );
 }

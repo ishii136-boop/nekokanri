@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { ChevronDown, PenLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Textarea } from '@/components/ui/textarea';
+import { HolographicPanel } from '@/components/fx/holographic-panel';
 import { cn } from '@/lib/utils';
 
 interface MemoSectionProps {
@@ -27,25 +27,25 @@ export function MemoSection({ onAddMemo }: MemoSectionProps) {
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <Card className="gap-0 border-border/50 bg-card/70 py-0 shadow-none backdrop-blur-sm">
+      <HolographicPanel glow="magenta" className="gap-0 py-0">
         <CollapsibleTrigger
           render={
             <Button
               variant="ghost"
-              className="h-auto w-full justify-between rounded-2xl px-4 py-4 hover:bg-muted/40"
+              className="h-auto w-full justify-between rounded-3xl px-4 py-4 hover:bg-primary/5"
             />
           }
         >
-          <span className="flex items-center gap-2 text-sm font-semibold">
-            <PenLine className="size-4 text-primary" />
-            メモを追加
+          <span className="flex items-center gap-2">
+            <PenLine className="size-4 text-accent" />
+            <span className="font-heading text-sm font-semibold tracking-wide">メモを追加</span>
           </span>
           <ChevronDown
-            className={cn('size-4 text-muted-foreground transition-transform duration-200', open && 'rotate-180')}
+            className={cn('size-4 text-primary/70 transition-transform duration-200', open && 'rotate-180')}
           />
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <CardContent className="pt-0 pb-4">
+          <div className="px-4 pt-0 pb-4">
             <form onSubmit={handleSubmit} className="space-y-3">
               <Textarea
                 value={note}
@@ -54,7 +54,7 @@ export function MemoSection({ onAddMemo }: MemoSectionProps) {
                 rows={3}
                 maxLength={200}
                 autoFocus
-                className="resize-none rounded-xl border-border/60 bg-background/80"
+                className="resize-none rounded-xl border-primary/20 bg-background/50 focus-visible:ring-primary/40"
               />
               <div className="flex justify-end gap-2">
                 <Button
@@ -68,14 +68,19 @@ export function MemoSection({ onAddMemo }: MemoSectionProps) {
                 >
                   キャンセル
                 </Button>
-                <Button type="submit" size="sm" disabled={!note.trim()}>
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={!note.trim()}
+                  className="shadow-[0_0_16px_oklch(0.78_0.17_195/0.3)]"
+                >
                   保存
                 </Button>
               </div>
             </form>
-          </CardContent>
+          </div>
         </CollapsibleContent>
-      </Card>
+      </HolographicPanel>
     </Collapsible>
   );
 }

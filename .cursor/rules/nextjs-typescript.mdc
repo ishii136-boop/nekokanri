@@ -1,0 +1,49 @@
+---
+description: Next.js / TypeScript のコーディング規約
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Next.js / TypeScript
+
+## コンポーネント
+
+- **Server Component がデフォルト** — `useState` / `useEffect` / イベントハンドラが必要なときだけ `'use client'`
+- localStorage を使うコンポーネントは必ず Client Component
+- Props は `interface XxxProps` で定義し、分割代入で受け取る
+- named export を基本とする（ページ `page.tsx` / `layout.tsx` は default export）
+
+```tsx
+// ✅ GOOD — クライアント境界を明示
+'use client';
+
+import { useState, useCallback } from 'react';
+import { addLog } from '@/lib/storage';
+
+// ❌ BAD — Server Component で localStorage
+const raw = localStorage.getItem('nekokanri-data');
+```
+
+## データ操作
+
+- 状態更新は `lib/storage.ts` の純関数（`addLog`, `deleteLog` 等）を `setData` と組み合わせる
+- 初回ロードは `useState(() => loadData())` または専用フックに集約
+
+## 型・import
+
+- 型は `lib/types.ts` に集約
+- `import type { ... }` で型のみ分離
+- パスエイリアス `@/` を使う（`@/components`, `@/lib`）
+- 絵文字アイコン・日本語ラベルは定数テーブルを使い、ハードコードしない
+
+## shadcn/ui との組み合わせ
+
+- UI プリミティブは `@/components/ui/*` から import
+- トーストは `sonner` または shadcn の Toast を使う（自前実装しない）
+- ダイアログ・シート等も shadcn コンポーネントを優先
+
+## アクセシビリティ
+
+- shadcn コンポーネントの組み込み a11y を活かす
+- 装飾用絵文字には `aria-hidden="true"`
+- ボタンには可視ラベルまたは `aria-label` を付ける

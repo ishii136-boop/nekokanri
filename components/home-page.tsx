@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { AppHeader } from '@/components/app-header';
 import { DailyProgress } from '@/components/daily-progress';
+import { CyberBackground } from '@/components/fx/cyber-background';
 import { HistoryList } from '@/components/history-list';
 import { MemoSection } from '@/components/memo-section';
 import { ProfileDialog } from '@/components/profile-dialog';
@@ -14,6 +15,8 @@ import { getLastLog, getTodayLogs } from '@/lib/format';
 import { addLog, deleteLog, loadData, updateProfile } from '@/lib/storage';
 import type { AppData, CareType } from '@/lib/types';
 import { QUICK_CARE_TYPES } from '@/lib/types';
+
+const STAGGER_DELAYS = ['0ms', '80ms', '160ms', '240ms', '320ms', '400ms', '480ms'];
 
 export function HomePage() {
   const [data, setData] = useState<AppData | null>(null);
@@ -39,7 +42,9 @@ export function HomePage() {
       setJustLogged(type);
       setTimeout(() => setJustLogged(null), 600);
     }
-    toast.success('記録しました 🐾');
+    toast.success('記録しました 🐾', {
+      className: 'cyber-toast',
+    });
   }, []);
 
   const handleDelete = useCallback((id: string) => {
@@ -54,7 +59,10 @@ export function HomePage() {
   if (!data) {
     return (
       <div className="flex min-h-dvh items-center justify-center">
-        <div className="size-8 animate-pulse rounded-full bg-primary/20" />
+        <div className="relative size-12">
+          <div className="absolute inset-0 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
+          <div className="absolute inset-2 animate-pulse rounded-full bg-primary/20 shadow-[0_0_20px_oklch(0.78_0.17_195/0.5)]" />
+        </div>
       </div>
     );
   }
@@ -63,21 +71,22 @@ export function HomePage() {
 
   return (
     <>
+      <CyberBackground />
+
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-5 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <div
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div className="absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary/8 blur-3xl" />
-          <div className="absolute top-1/3 -right-16 size-48 rounded-full bg-amber-200/30 blur-3xl" />
-          <div className="absolute bottom-1/4 -left-12 size-56 rounded-full bg-emerald-200/25 blur-3xl" />
+        <div className="stagger-item" style={{ animationDelay: STAGGER_DELAYS[0] }}>
+          <AppHeader name={data.profile.name} onOpenSettings={() => setShowProfile(true)} />
         </div>
 
-        <AppHeader name={data.profile.name} onOpenSettings={() => setShowProfile(true)} />
+        <div className="stagger-item" style={{ animationDelay: STAGGER_DELAYS[1] }}>
+          <DailyProgress completedTypes={completedToday} />
+        </div>
 
-        <DailyProgress completedTypes={completedToday} />
-
-        <section className="grid grid-cols-3 gap-2" aria-label="今日のお世話状況">
+        <section
+          className="stagger-item grid grid-cols-3 gap-2"
+          style={{ animationDelay: STAGGER_DELAYS[2] }}
+          aria-label="今日のお世話状況"
+        >
           {QUICK_CARE_TYPES.map((type) => (
             <StatusCard
               key={type}
@@ -88,13 +97,25 @@ export function HomePage() {
           ))}
         </section>
 
-        <QuickActions onLog={handleLog} justLogged={justLogged} />
-        <MemoSection onAddMemo={(note) => handleLog('memo', { note })} />
-        <WeightSection logs={data.logs} onAddWeight={(kg) => handleLog('weight', { value: kg })} />
-        <HistoryList logs={data.logs} onDelete={handleDelete} />
+        <div className="stagger-item" style={{ animationDelay: STAGGER_DELAYS[3] }}>
+          <QuickActions onLog={handleLog} justLogged={justLogged} />
+        </div>
 
-        <footer className="pt-2 text-center">
-          <p className="text-xs text-muted-foreground">データはこの端末にだけ保存されます</p>
+        <div className="stagger-item" style={{ animationDelay: STAGGER_DELAYS[4] }}>
+          <MemoSection onAddMemo={(note) => handleLog('memo', { note })} />
+        </div>
+
+        <div className="stagger-item" style={{ animationDelay: STAGGER_DELAYS[5] }}>
+          <WeightSection logs={data.logs} onAddWeight={(kg) => handleLog('weight', { value: kg })} />
+        </div>
+
+        <div className="stagger-item" style={{ animationDelay: STAGGER_DELAYS[6] }}>
+          <HistoryList logs={data.logs} onDelete={handleDelete} />
+        </div>
+
+        <footer className="stagger-item pt-2 text-center" style={{ animationDelay: '560ms' }}>
+          <p className="section-label opacity-60">LOCAL STORAGE ONLY</p>
+          <p className="mt-1 text-xs text-muted-foreground">データはこの端末にだけ保存されます</p>
         </footer>
       </div>
 

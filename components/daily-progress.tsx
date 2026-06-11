@@ -1,5 +1,6 @@
 'use client';
 
+import { HolographicPanel } from '@/components/fx/holographic-panel';
 import { CARE_ICONS, CARE_LABELS, QUICK_CARE_TYPES, type CareType } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -11,47 +12,53 @@ interface DailyProgressProps {
 export function DailyProgress({ completedTypes, className }: DailyProgressProps) {
   const doneCount = QUICK_CARE_TYPES.filter((t) => completedTypes.includes(t)).length;
   const allDone = doneCount === QUICK_CARE_TYPES.length;
+  const progressPct = (doneCount / QUICK_CARE_TYPES.length) * 100;
 
   return (
-    <div
-      className={cn(
-        'rounded-3xl border p-4 transition-all duration-500',
-        allDone
-          ? 'border-emerald-300/60 bg-gradient-to-br from-emerald-50/90 to-teal-50/70 shadow-[0_8px_24px_-8px_rgba(88,129,87,0.25)]'
-          : 'border-border/60 bg-card/60 backdrop-blur-sm',
-        className,
-      )}
-      role="status"
-    >
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-foreground">
-          {allDone ? '今日のお世話、すべて完了 ✨' : '今日のお世話'}
-        </p>
-        <span className="rounded-full bg-background/80 px-2.5 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
-          {doneCount}/{QUICK_CARE_TYPES.length}
-        </span>
+    <HolographicPanel glow={allDone ? 'emerald' : 'magenta'} className={cn('p-4', className)}>
+      <div role="status">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <p className="font-heading text-sm font-semibold tracking-wide text-foreground">
+            {allDone ? (
+              <span className="neon-text">MISSION COMPLETE ✦</span>
+            ) : (
+              <span className="neon-text-magenta">今日のお世話</span>
+            )}
+          </p>
+          <span className="rounded-full border border-primary/30 bg-background/50 px-2.5 py-0.5 font-mono text-xs font-medium text-primary tabular-nums shadow-[0_0_12px_oklch(0.78_0.17_195/0.2)]">
+            {doneCount}/{QUICK_CARE_TYPES.length}
+          </span>
+        </div>
+
+        <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-muted/60">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-400 transition-all duration-700 ease-out shadow-[0_0_12px_oklch(0.78_0.17_195/0.6)]"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+
+        <div className="flex gap-2">
+          {QUICK_CARE_TYPES.map((type) => {
+            const done = completedTypes.includes(type);
+            return (
+              <div
+                key={type}
+                className={cn(
+                  'flex flex-1 flex-col items-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-all duration-300',
+                  done
+                    ? 'status-done-glow border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
+                    : 'border-border/40 bg-muted/30 text-muted-foreground',
+                )}
+              >
+                <span className={cn('text-lg', done && 'log-pop')} aria-hidden="true">
+                  {CARE_ICONS[type]}
+                </span>
+                <span className="text-[0.65rem] font-medium leading-tight">{CARE_LABELS[type]}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <div className="flex gap-2">
-        {QUICK_CARE_TYPES.map((type) => {
-          const done = completedTypes.includes(type);
-          return (
-            <div
-              key={type}
-              className={cn(
-                'flex flex-1 flex-col items-center gap-1.5 rounded-2xl px-2 py-3 text-center transition-all duration-300',
-                done
-                  ? 'bg-emerald-100/80 text-emerald-900 shadow-sm'
-                  : 'bg-muted/50 text-muted-foreground',
-              )}
-            >
-              <span className="text-lg" aria-hidden="true">
-                {CARE_ICONS[type]}
-              </span>
-              <span className="text-[0.65rem] font-medium leading-tight">{CARE_LABELS[type]}</span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+    </HolographicPanel>
   );
 }

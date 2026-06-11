@@ -39,9 +39,9 @@ export function ProfileDialog({ open, name, birthday, onSave, onOpenChange }: Pr
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-2xl sm:max-w-sm">
+      <DialogContent className="holo-panel holo-glow-cyan rounded-2xl border-primary/30 sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>うちの子の設定</DialogTitle>
+          <DialogTitle className="font-heading tracking-wide neon-text">うちの子の設定</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
@@ -54,7 +54,7 @@ export function ProfileDialog({ open, name, birthday, onSave, onOpenChange }: Pr
               placeholder="例: みけちゃん"
               maxLength={20}
               autoFocus
-              className="rounded-xl"
+              className="rounded-xl border-primary/20 bg-background/60"
             />
           </div>
           <div className="space-y-2">
@@ -64,7 +64,7 @@ export function ProfileDialog({ open, name, birthday, onSave, onOpenChange }: Pr
               type="date"
               value={editBirthday}
               onChange={(e) => setEditBirthday(e.target.value)}
-              className="rounded-xl"
+              className="rounded-xl border-primary/20 bg-background/60"
             />
           </div>
           <DialogFooter className="gap-2 sm:gap-2">
